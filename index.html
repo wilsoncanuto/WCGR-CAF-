@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>WCGR CAFÉ - Experiência Digital</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Particles -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Header Fixo -->
+    <header class="fixed top-0 w-full z-50 glass-header px-6 h-16 flex justify-between items-center">
+        <span class="material-symbols-outlined">menu</span>
+        <h1 class="text-xl tracking-widest uppercase font-bold text-[#ffbf69]">WCGR CAFÉ</h1>
+        <span class="material-symbols-outlined">account_circle</span>
+    </header>
+
+    <!-- Seções / Páginas -->
+    <main class="pt-16" id="content">
+        <!-- HOME PAGE -->
+        <section class="page active" id="home">
+            <div class="relative h-[80vh] flex flex-col items-center justify-center text-center px-6">
+                <div class="absolute inset-0 z-0">
+                    <img alt="Cafe Background" class="w-full h-full object-cover opacity-40" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2lKCap6FuvP34Lzawqwt0VTNMGQvVn2qSSSiYusR-uxOQNK_No7U6siOfRwUhjWVBSjAlVMvIWOI-8ou3jim8nV993QfbHGs9T4QpXp7Ob45ReHqYfWIMD8N70ShJz3QtzhptJCrYTYdMBq0ZHUibK4LjnFkC3Kt-s2tA6NRMlcX3ir8gFoSZwmyQbasbkHPNa1F3TaZA3Svt1WaDF29ab9sQexCBCff3If0RO9rFeXyR7WPCn7Utg81JLfZrRGVfaIsWebo1BUuZ"/>
+                </div>
+                <div class="relative z-10">
+                    <h2 class="text-5xl font-bold mb-4">WCGR CAFÉ</h2>
+                    <p class="text-lg mb-8 text-gray-300 max-w-xs mx-auto">Onde a clareza da manhã encontra o mistério da noite.</p>
+                    <div class="flex flex-col gap-4">
+                    <button class="btn-primary" onclick="navigateTo('menu')">VER MENU</button>
+                    <button class="btn-outline" onclick="navigateTo('booking')">RESERVAR MESA</button>
+                    </div>
+                </div>
+            </div>
+            <div class="px-6 py-12">
+                <h3 class="text-xs uppercase tracking-widest text-[#ffbf69] mb-2">NOSSA FILOSOFIA</h3>
+                <h2 class="text-3xl font-bold mb-4">42 Anos de Tradição e Qualidade</h2>
+                <p class="text-gray-400 leading-relaxed mb-6">☕ O WCGR Café nasceu da paixão por servir qualidade, tradição e momentos especiais.</p>
+                <div class="grid grid-cols-2 gap-4">
+                <img alt="Morning Coffee" class="rounded-xl aspect-[3/4] object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQSuao5cEmrRi-06qC9rPUllyGEGi2UW22dvCX_cIh-v0pLBcZEcKrqaVPglI56Kys4CYu2P-fJNMIBWfXtncIZl6bbGdE-fhUQX1BAPY7wji7LqDaNi8DxAfvLhrLieShoiPVRJ_0UIp7YuPNAT4wrPdjCQzv8UHJHKq9d1LawjArwwAZNpJo46gIP7nOdrS2xG53zaUw7uJULlJ9V_OAtBP9HcZ4BYwWg1Hp8iwEIH0DecmmcyrZUG4BYccfdMQd_1b1qk1pE4hK"/>
+                <img alt="Evening Drink" class="rounded-xl aspect-[3/4] object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCegLNE2Htd_a8RJ7zHhYDVcc--LuFwap1PiERRvaxC82AIm0JBQy815U_-xTPljNxL8dh8AgO3cF_u6YR_TeNijmvwcPPZm46v9rbIb-sRcFppcwWInJjbcuh0ZsxEChAyxIk4W9107-I0hwV5M9Got_5IY28rOMVI1qieLqtUKqszdfFAD8C14q7xAuFgznP07cZOg_rf7c1qK0fUTpohMaYRNwoT6u7UKU0aKV-q2YCFWFWCJy_C1K4HJi7NSwwHAAMeGX5DUve"/>
+                </div>
+            </div>
+        </section>
+
+<!-- MENU PAGE -->
+<section class="page" id="menu">
+<div class="px-6 pt-8 pb-4">
+<h2 class="text-4xl font-bold mb-2">O Cardápio</h2>
+<p class="text-gray-400 mb-8">Uma jornada curada através de cafés especiais e destilados artesanais.</p>
+<div class="flex bg-[#1c1b1b] p-1 rounded-full mb-8">
+<button class="flex-1 py-2 rounded-full bg-[#ffbf69] text-black font-bold">MATIN</button>
+<button class="flex-1 py-2 rounded-full text-gray-400">NUIT</button>
+</div>
+<div class="space-y-6">
+<div class="glass-card">
+
+<div style="width:100%; text-align:center;">
+    <img src="img/foto4.jpg" alt="Mapa" style=" width:100%; max-height:250px; height:auto; display:block;margin:auto;"/>
+     </div>
+
+    <div class="p-4">
+    <div class="flex justify-between items-start mb-2">
+    <h3 class="text-xl font-bold">blend de café.</h3>
+    <span class="text-[#ffbf69]">R$ 6.50</span>
+    </div>
+    <p class="text-gray-400 text-sm mb-4">Grãos etíopes de origem única, combinados com leite de aveia vaporizado. Notas delicadas de frutas de caroço.</p>
+    <span class="text-[10px] uppercase border border-gray-600 px-2 py-1 rounded text-gray-400">VEGAN</span>
+    </div>
+    </div>
+    <div class="glass-card">
+
+    <div style="width:100%; text-align:center;">
+    <img src="img/foto.jpg" alt="Mapa" style=" width:100%; max-height:250px; height:auto; display:block;margin:auto;"/>
+    </div>
+
+    <div class="p-4">
+    <div class="flex justify-between items-start mb-2">
+    <h3 class="text-xl font-bold">Brioche Laminado</h3>
+    <span class="text-[#ffbf69]">R$ 5.00</span>
+    </div>
+    <p class="text-gray-400 text-sm mb-4">Produzido com fermentação natural de 72 horas e autêntica manteiga da Normandia. Um interior aerado e sedoso que derrete a cada mordida.
+</p>
+    <span class="text-[10px] uppercase border border-gray-600 px-2 py-1 rounded text-gray-400">PASTRY</span>
+    </div>
+        </div>
+        </div>
+        </div>
+        </section>
+
+        <!-- BOOKING PAGE -->
+        <section class="page" id="booking">
+            <div class="px-6 py-8">
+                <h3 class="text-center text-[#ffbf69] text-xs tracking-widest uppercase mb-2">WCGR CAFE</h3>
+                <h2 class="text-4xl text-center font-bold mb-6">Reservas</h2>
+                <p class="text-center text-gray-400 mb-8 px-4">Garanta sua passagem entre o brilho da manhã e o abraço da noite.</p>
+                <form class="space-y-6" id="reservationForm">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Nome Completo</label>
+                        <input class="w-full bg-[#1c1b1b] border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-[#ffbf69]" id="resName" placeholder="Seu nome" required="" type="text"/>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Data</label>
+                            <input class="w-full bg-[#1c1b1b] border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-[#ffbf69]" id="resDate" required="" type="date"/>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Hora</label>
+                            <input class="w-full bg-[#1c1b1b] border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-[#ffbf69]" id="resTime" required="" type="time"/>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Número de Convidados</label>
+                        <input class="w-full bg-[#1c1b1b] border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-[#ffbf69]" id="resPeople" placeholder="ex: 2" required="" type="number"/>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Seu WhatsApp</label>
+                        <input class="w-full bg-[#1c1b1b] border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-[#ffbf69]" id="resWhatsApp" placeholder="Seu WhatsApp (ex: 55...)" required="" type="tel"/>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Preferência de Ambiente</label>
+                        <div class="grid grid-cols-2 gap-4">
+                            <button class="border border-[#ffbf69] p-3 rounded-lg text-sm bg-[#ffbf69]/10" onclick="this.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('bg-[#ffbf69]/10', 'border-[#ffbf69]')); this.classList.add('bg-[#ffbf69]/10', 'border-[#ffbf69]');" type="button">Lounge Interno</button>
+                            <button class="border border-white/10 p-3 rounded-lg text-sm" onclick="this.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('bg-[#ffbf69]/10', 'border-[#ffbf69]')); this.classList.add('bg-[#ffbf69]/10', 'border-[#ffbf69]');" type="button">Terraço Jardim</button>
+                        </div>
+                    </div>
+                    <button class="w-full btn-primary py-4 mt-4" type="submit">CONFIRMAR RESERVA</button>
+                </form>
+            </div>
+        </section>
+
+    <!-- CONTACT PAGE -->
+    <section class="page" id="contact">
+    <div class="px-6 py-8">
+    <h2 class="text-4xl font-bold mb-8">Localização & Contato</h2>
+    <div class="glass-card mb-6">
+    <div style="width:100%; text-align:center;">
+    <div style="width:100%; overflow:hidden;">
+    <div style="width:100%; text-align:center;">
+    <img src="img/mapa.png" alt="Mapa" style=" width:100%; max-height:250px; height:auto; display:block;margin:auto;"/>
+     </div>
+        <div class="p-6">
+            <h3 class="text-xl font-bold mb-2">Comercial Café WCGR</h3>
+                <p class="text-gray-400 text-sm mb-4">42 anos de tradição e qualidade<br/>Centro da Vila Prudente - SP.<br/>Rua: Pindamonhangaba, 153 - CEP: 03150-080</p>
+                    <button class="w-full btn-outline flex items-center justify-center gap-2">
+                    <span class="material-symbols-outlined text-sm">location_on</span>
+                    VER NO MAPA
+                    </button>
+                    </div>
+                </div>
+                <div class="space-y-4 mb-8">
+                    <div class="flex items-center gap-4 text-gray-300">
+                        <span class="material-symbols-outlined text-[#ffbf69]">call</span>
+                        <a href="tel:+5511920075447">+55 11 9200 75447</a>
+                    </div>
+                    <div class="flex items-center gap-4 text-gray-300">
+                        <span class="material-symbols-outlined text-[#ffbf69]">mail</span>
+                        <a href="mailto:wcwilson215@gmail.com">wcwilson215@gmail.com</a>
+                    </div>
+                </div>
+                <div class="bg-[#1c1b1b] p-6 rounded-xl">
+                    <h3 class="text-xl font-bold mb-4">Horários</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between border-b border-white/5 pb-2">
+                            <span class="text-gray-400">MATIN</span>
+                            <span>07:00 — 15:00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">NUIT</span>
+                            <span>17:00 — 01:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Geral -->
+    <footer class="px-6 py-12 text-center border-t border-white/5 mt-12 bg-[#0e0e0e]">
+        <h2 class="text-xl font-bold text-[#ffbf69] mb-4">WCGR CAFE</h2>
+        <div class="flex justify-center gap-6 text-gray-400 text-sm mb-8">
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#">Privacidade</a>
+        </div>
+        <p class="text-[10px] text-gray-600 uppercase tracking-widest">© 2026 WCGR CAFÉ. TRADIÇÃO, QUALIDADE E AROMA QUE INSPIRAM.</p>
+    </footer>
+
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-0 w-full h-20 bg-[#1c1b1b]/95 backdrop-blur-xl border-t border-white/5 px-6 flex justify-around items-center z-50">
+        <button class="bottom-nav-item active flex flex-col items-center" onclick="navigateTo('home')">
+            <span class="material-symbols-outlined">home</span>
+            <span class="text-[10px] mt-1">Início</span>
+        </button>
+        <button class="bottom-nav-item flex flex-col items-center" onclick="navigateTo('menu')">
+            <span class="material-symbols-outlined">restaurant_menu</span>
+            <span class="text-[10px] mt-1">Menu</span>
+        </button>
+        <button class="bottom-nav-item flex flex-col items-center" onclick="navigateTo('booking')">
+            <span class="material-symbols-outlined">event_upcoming</span>
+            <span class="text-[10px] mt-1">Reserva</span>
+        </button>
+        <button class="bottom-nav-item flex flex-col items-center" onclick="navigateTo('contact')">
+            <span class="material-symbols-outlined">location_on</span>
+            <span class="text-[10px] mt-1">Onde</span>
+        </button>
+    </nav>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
